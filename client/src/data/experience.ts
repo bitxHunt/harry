@@ -52,6 +52,6 @@ export const experiences: Experience[] = [
 ];
 
 export const education = [
-  { school: "National University of Singapore", detail: "Bachelor of Computing, Computer Science", period: "Aug 2026 – Aug 2030" },
+  { school: "National University of Singapore", detail: "Bachelor of Computing, Computer Science · Residential College 4 (Systems Thinking)", period: "Aug 2026 – Aug 2030" },
   { school: "Singapore Polytechnic", detail: "Diploma in Information Technology with Merit, Director's Honour Roll · SMU exchange (Java, discrete maths)", period: "Apr 2023 – Apr 2026" },
 ];

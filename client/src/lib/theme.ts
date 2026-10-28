@@ -13,9 +13,9 @@ export const THEMES = [
 ] as const;
 
 export type ThemeId = (typeof THEMES)[number]["id"];
-// No saved choice: Latte on a light-mode device, gold (shwe) on a dark one.
+// No saved choice: Latte on a light-mode device, holo (cyan and violet) on a dark one.
 const defaultTheme = (): ThemeId =>
-  window.matchMedia("(prefers-color-scheme: light)").matches ? "latte" : "shwe";
+  window.matchMedia("(prefers-color-scheme: light)").matches ? "latte" : "holo";
 
 const KEY = "holo-accent";
 export const THEME_EVENT = "holo-theme";
