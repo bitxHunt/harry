@@ -40,7 +40,7 @@ export const ThemeBlocks = () => {
           />
         ))}
       </div>
-      <p className="mt-2 text-[10.5px] text-dim">
+      <p className="mt-2 text-[11px] text-dim">
         theme: <span className="text-holo">{THEMES.find((t) => t.id === active)?.label}</span> · tap a colour<span className="hidden md:inline"> or press h l</span> to switch
       </p>
     </div>

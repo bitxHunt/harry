@@ -60,7 +60,7 @@ export function Projects() {
                   >
                     {selected ? <FolderOpen className="size-4 shrink-0" /> : <Folder className="size-4 shrink-0 text-arch" />}
                     <span className="truncate">{proj.slug}/</span>
-                    <span className={cn("ml-auto shrink-0 whitespace-nowrap text-[11px]", selected ? "text-background/70" : "text-dim")}>{proj.year}</span>
+                    <span className={cn("ml-auto shrink-0 whitespace-nowrap text-[11px]", selected ? "text-background" : "text-dim")}>{proj.year}</span>
                   </button>
                 </li>
               );
@@ -75,7 +75,7 @@ export function Projects() {
 
             <ul className="mt-5 flex flex-wrap gap-1.5">
               {p.tags.map((t) => (
-                <li key={t} className="rounded border border-[var(--line)] px-2 py-0.5 font-mono text-[10.5px] text-holo">{t}</li>
+                <li key={t} className="rounded border border-[var(--line)] px-2 py-0.5 font-mono text-[11px] text-holo">{t}</li>
               ))}
             </ul>
 

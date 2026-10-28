@@ -45,7 +45,7 @@ export function Experience() {
                       </ul>
                       <p className="mt-3 flex flex-wrap gap-1.5 px-2">
                         {e.tags.map((t) => (
-                          <span key={t} className="rounded border border-[var(--line)] px-1.5 py-0.5 text-[10.5px] text-dim">#{t}</span>
+                          <span key={t} className="rounded border border-[var(--line)] px-1.5 py-0.5 text-[11px] text-dim">#{t}</span>
                         ))}
                       </p>
                     </div>

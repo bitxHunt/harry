@@ -117,7 +117,7 @@ export function Skills() {
                   className={cn(
                     cols,
                     "px-5 py-2.5 md:py-1",
-                    i === selected ? "bg-[color-mix(in_srgb,var(--holo-cyan)_16%,transparent)] text-foreground" : "text-muted-foreground",
+                    i === selected ? "bg-background text-foreground shadow-[inset_3px_0_0_var(--holo-cyan)]" : "text-muted-foreground",
                   )}
                 >
                   <span className="hidden text-dim sm:block">{r.pid}</span>
@@ -150,7 +150,7 @@ export function Skills() {
             >
               <p className="flex items-baseline justify-between gap-2">
                 <span className="text-sm text-holo">{current.name}</span>
-                <span className="text-[10.5px] text-dim">{current.usedIn.length} of {sources} · {(current.share * 100).toFixed(0)}%</span>
+                <span className="text-[11px] text-dim">{current.usedIn.length} of {sources} · {(current.share * 100).toFixed(0)}%</span>
               </p>
               <ul className="mt-2.5 space-y-1.5 border-t border-[var(--line)] pt-2.5">
                 {current.usedIn.map((src) => (
