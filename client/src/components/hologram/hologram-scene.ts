@@ -11,30 +11,62 @@ import {
   Color,
   Points,
   Clock,
+  Vector2,
 } from "three";
 import type { FormId } from "@/data";
-import { buildShape } from "./hologram-shapes";
+import { buildShape } from "./shapes/index.ts";
+import { TONE } from "./shape.ts";
 import { THEME_EVENT, accentColors, isLightTheme } from "@/lib/theme";
 
 export type SceneApi = { morphTo: (id: FormId) => void; dispose: () => void };
+
+// Morph timing shared by the shader and its CPU copy in takeOff.
+const DELAY_MAX = 0.35; // latest per-particle start, as a fraction of the morph
+const FLIGHT = 0.65; // how long each particle's own flight lasts, same units
 
 const VERTEX = /* glsl */ `
   uniform float uSize;
   uniform float uSizeMul;
   uniform float uPixelRatio;
   uniform float uTime;
+  uniform float uProgress;
+  uniform float uMotion;
+  uniform vec2 uPointer;
+  uniform float uPush;
+  uniform float uAspect;
+  attribute vec3 aFrom;
+  attribute vec3 aDir;
+  attribute float aDelay;
   attribute float aMix;
-  attribute float aScale;
   attribute float aTone;
   varying float vMix;
   varying float vTone;
+  const float PI = 3.14159265;
+  float easeInOut(float t) { return t < 0.5 ? 4.0 * t * t * t : 1.0 - pow(-2.0 * t + 2.0, 3.0) / 2.0; }
   void main() {
-    vec4 mv = modelViewMatrix * vec4(position, 1.0);
+    // morph from aFrom to position: each particle starts late by aDelay and flies on a curve
+    // (out along aDir, bent sideways by its own swirl), which is zero at both ends
+    float l = clamp((uProgress - aDelay) / ${FLIGHT.toFixed(2)}, 0.0, 1.0);
+    vec3 p = mix(aFrom, position, easeInOut(l));
+    float seed = aMix * 6.2831;
+    vec3 bend = vec3(sin(seed + l * 3.0), cos(seed * 1.7 + l * 2.0), sin(seed * 2.3 + l * 2.5));
+    p += (aDir * 1.3 + bend * 0.25) * sin(PI * l) * uMotion;
+    // landed shapes keep breathing: a slow wave through the shape, so neighbours move
+    // together and the even spacing between dots is kept
+    p += vec3(sin(uTime * 0.6 + p.y * 2.5), cos(uTime * 0.5 + p.x * 2.5), sin(uTime * 0.4 + p.x * 2.0 + p.y * 2.0)) * 0.012 * uMotion;
+
+    vec4 mv = modelViewMatrix * vec4(p, 1.0);
+    // cursor: particles near it on screen lean gently away from it
+    vec4 clip = projectionMatrix * mv;
+    vec2 d = (clip.xy / clip.w - uPointer) * vec2(uAspect, 1.0);
+    float dist = length(d);
+    vec2 away = d / (dist + 0.0001);
+    float f = exp(-dist * dist / 0.06) * uPush;
+    mv.xy += away * f * 0.12;
     gl_Position = projectionMatrix * mv;
-    float twinkle = 0.8 + 0.2 * sin(uTime * 2.0 + aMix * 40.0);
     // "fine" particles (Tux's eye whites) are drawn small so the pupil gaps stay dark
-    float fine = aTone > 3.5 ? 0.38 : 1.0;
-    gl_PointSize = uSize * uSizeMul * aScale * twinkle * fine * uPixelRatio * (1.0 / -mv.z);
+    float fine = abs(aTone - ${TONE.fine.toFixed(1)}) < 0.5 ? 0.38 : 1.0;
+    gl_PointSize = uSize * uSizeMul * fine * uPixelRatio * (1.0 / -mv.z);
     vMix = aMix;
     vTone = aTone;
   }
@@ -50,15 +82,17 @@ const FRAGMENT = /* glsl */ `
   varying float vTone;
   void main() {
     float d = length(gl_PointCoord - 0.5);
-    float alpha = smoothstep(0.5, 0.0, d);
+    float alpha = smoothstep(0.5, 0.32, d); // crisp edge, no fuzzy halo
     vec3 col = mix(uCyan, uViolet, smoothstep(0.0, 0.75, vMix));
     col = mix(col, uPink, smoothstep(0.85, 1.0, vMix));
     float a = uAlpha;
-    // per-particle tones: 1 white (accent on light themes), 2 warm yellow, 3 dim
-    if (vTone > 3.5) { col = mix(vec3(1.0), uViolet, uLight); a = max(a, 0.85); }
-    else if (vTone > 2.5) { a *= 0.4; }
-    else if (vTone > 1.5) { col = vec3(1.0, 0.72, 0.22); a = max(a, 0.7); }
-    else if (vTone > 0.5) { col = mix(vec3(1.0), uViolet, uLight); a = max(a, 0.6); }
+    // per-particle colour roles (TONE in shape.ts); white turns into the accent on light themes
+    int tone = int(vTone + 0.5);
+    if (tone == ${TONE.hidden}) discard; // spare particle a sparse shape doesn't draw
+    if (tone == ${TONE.fine}) { col = mix(vec3(1.0), uViolet, uLight); a = max(a, 0.85); }
+    else if (tone == ${TONE.dim}) { a *= 0.4; }
+    else if (tone == ${TONE.warm}) { col = vec3(1.0, 0.72, 0.22); a = max(a, 0.7); }
+    else if (tone == ${TONE.white}) { col = mix(vec3(1.0), uViolet, uLight); a = max(a, 0.6); }
     gl_FragColor = vec4(col, alpha * a);
   }
 `;
@@ -66,12 +100,13 @@ const FRAGMENT = /* glsl */ `
 /*
   Builds the three.js scene. This module is imported dynamically by FormHologram, and
   uses named imports so the bundler only ships the parts of three.js used here.
-  One Points cloud morphs between shapes: each particle flies out along its own
-  direction and lands in the next shape, with a staggered start.
+  One Points cloud morphs between shapes on the GPU: each particle takes off with its own
+  delay, curves out along its own direction, and lands in the next shape.
 */
 export const createScene = (host: HTMLDivElement, initial: FormId, reduced: boolean): SceneApi => {
   const small = host.clientWidth < 420;
-  const N = small ? 1500 : 2600;
+  // many small, crisp dots read as a fine structure; fewer big soft ones read as clutter
+  const N = small ? 2400 : 4200;
 
   const renderer = new WebGLRenderer({ antialias: false, alpha: true, powerPreference: "low-power" });
   const pixelRatio = Math.min(window.devicePixelRatio, 1.75);
@@ -91,94 +126,131 @@ export const createScene = (host: HTMLDivElement, initial: FormId, reduced: bool
   // particles
   const initialShape = buildShape(initial, N);
   const current = initialShape.positions;
-  let from: Float32Array = current.slice();
-  let to: Float32Array = current.slice();
-  // shapes that move by themselves (black hole, pipeline) take over once a morph lands
+  // shapes that move by themselves (orca, pipeline) take over once a morph lands
   let motion = initialShape.motion;
   let pendingMotion: typeof motion;
   let motionStart = 0;
-  let targetSizeMul = initialShape.pointScale ?? 1;
+  // per-particle randomness only shapes the morph flight (direction, start delay, colour mix);
+  // the shapes themselves are placed evenly
   const dirs = new Float32Array(N * 3);
   const delays = new Float32Array(N);
   const mixes = new Float32Array(N);
-  const scales = new Float32Array(N);
   for (let i = 0; i < N; i++) {
     const x = Math.random() * 2 - 1, y = Math.random() * 2 - 1, z = Math.random() * 2 - 1;
     const len = Math.hypot(x, y, z) || 1;
     dirs[i * 3] = x / len; dirs[i * 3 + 1] = y / len; dirs[i * 3 + 2] = z / len;
-    delays[i] = Math.random() * 0.35;
+    delays[i] = Math.random() * DELAY_MAX;
     mixes[i] = Math.random();
-    scales[i] = 0.55 + Math.random() * 0.9;
   }
   const geometry = new BufferGeometry();
-  geometry.setAttribute("position", new BufferAttribute(current, 3));
+  geometry.setAttribute("position", new BufferAttribute(current, 3)); // the shape being flown to
+  geometry.setAttribute("aFrom", new BufferAttribute(current.slice(), 3)); // where each particle took off
+  geometry.setAttribute("aDir", new BufferAttribute(dirs, 3));
+  geometry.setAttribute("aDelay", new BufferAttribute(delays, 1));
   geometry.setAttribute("aMix", new BufferAttribute(mixes, 1));
-  geometry.setAttribute("aScale", new BufferAttribute(scales, 1));
-  const tones = new Float32Array(N);
-  if (initialShape.tones) tones.set(initialShape.tones);
-  geometry.setAttribute("aTone", new BufferAttribute(tones, 1));
-  // particles take the next shape's colour roles as the morph starts
-  const setTones = (next?: Float32Array) => {
-    tones.fill(0);
-    if (next) tones.set(next);
-    geometry.getAttribute("aTone").needsUpdate = true;
-  };
+  geometry.setAttribute("aTone", new BufferAttribute(initialShape.tones.slice(), 1));
   const material = new ShaderMaterial({
     vertexShader: VERTEX,
     fragmentShader: FRAGMENT,
     transparent: true,
     depthWrite: false,
-    blending: isLightTheme() ? NormalBlending : AdditiveBlending,
     uniforms: {
-      uSize: { value: small ? 70 : 85 },
-      uSizeMul: { value: initialShape.pointScale ?? 1 },
-      uAlpha: { value: isLightTheme() ? 0.38 : 0.62 },
-      uLight: { value: isLightTheme() ? 1 : 0 },
+      uSize: { value: small ? 26 : 30 },
+      uSizeMul: { value: 1 },
+      uAlpha: { value: 0 },
+      uLight: { value: 0 },
       uPixelRatio: { value: pixelRatio },
       uTime: { value: 0 },
+      uProgress: { value: 1 },
+      uMotion: { value: reduced ? 0 : 1 },
+      uPointer: { value: new Vector2(10, 10) },
+      uPush: { value: 0 },
+      uAspect: { value: 1 },
       uCyan: { value: new Color(accentColors().cyan || "#7cf2ff") },
       uViolet: { value: new Color(accentColors().violet || "#a78bfa") },
       uPink: { value: new Color(accentColors().pink || "#f0abfc") },
     },
   });
+  const u = material.uniforms;
+  // glow on dark backgrounds, solid ink on light ones
+  const applyMode = () => {
+    const light = isLightTheme();
+    material.blending = light ? NormalBlending : AdditiveBlending;
+    u.uAlpha.value = light ? 0.38 : 0.62;
+    u.uLight.value = light ? 1 : 0;
+    material.needsUpdate = true;
+  };
+  applyMode();
   const points = new Points(geometry, material);
+  points.frustumCulled = false; // the shader moves particles, so three.js's bounds are stale
   group.add(points);
 
-  // morph state
+  // morph state: the shader does the flight, the CPU only swaps the start and end shapes
   let morphStart = -1;
   const DURATION = reduced ? 0.001 : 1.5;
+  const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  // where the shader is drawing each particle right now (same maths as VERTEX, minus drift
+  // and cursor), so a morph that interrupts another one takes off from the visible spot
+  const takeOff = (out: Float32Array) => {
+    const from = geometry.getAttribute("aFrom").array as Float32Array;
+    const to = geometry.getAttribute("position").array as Float32Array;
+    const progress = u.uProgress.value as number;
+    const motionOn = u.uMotion.value as number;
+    for (let i = 0; i < N; i++) {
+      const l = Math.min(Math.max((progress - delays[i]) / FLIGHT, 0), 1);
+      const e = ease(l);
+      const arc = Math.sin(Math.PI * l) * motionOn;
+      const seed = mixes[i] * 6.2831;
+      const bend = [Math.sin(seed + l * 3), Math.cos(seed * 1.7 + l * 2), Math.sin(seed * 2.3 + l * 2.5)];
+      for (let c = 0; c < 3; c++) {
+        const k = i * 3 + c;
+        out[k] = from[k] + (to[k] - from[k]) * e + (dirs[k] * 1.3 + bend[c] * 0.25) * arc;
+      }
+    }
+  };
   const morphTo = (id: FormId) => {
-    const pos = geometry.getAttribute("position").array as Float32Array;
-    from = pos.slice();
+    const fromAttr = geometry.getAttribute("aFrom");
+    takeOff(fromAttr.array as Float32Array);
+    fromAttr.needsUpdate = true;
     const next = buildShape(id, N);
-    to = next.positions;
+    const toAttr = geometry.getAttribute("position");
+    (toAttr.array as Float32Array).set(next.positions);
+    toAttr.needsUpdate = true;
+    u.uProgress.value = 0;
+    // particles take the next shape's colour roles as the morph starts
+    const toneAttr = geometry.getAttribute("aTone");
+    (toneAttr.array as Float32Array).set(next.tones);
+    toneAttr.needsUpdate = true;
     pendingMotion = next.motion;
-    setTones(next.tones);
-    targetSizeMul = next.pointScale ?? 1;
     motion = undefined;
     morphStart = clock.getElapsedTime();
   };
 
-  // pointer tilt (desktop only)
+  // pointer (desktop only): the whole page tilts the scene, and over the canvas the cursor
+  // pushes particles. The push grows with cursor speed, so a still cursor barely disturbs it.
   let tx = 0, ty = 0;
+  let px = 10, py = 10, speed = 0, overCanvas = false;
+  const pointerTarget = new Vector2();
   const onPointer = (e: PointerEvent) => {
     if (e.pointerType !== "mouse") return;
     tx = (e.clientX / window.innerWidth) * 2 - 1;
     ty = (e.clientY / window.innerHeight) * 2 - 1;
+    const r = host.getBoundingClientRect();
+    const nx = ((e.clientX - r.left) / r.width) * 2 - 1;
+    const ny = -(((e.clientY - r.top) / r.height) * 2 - 1);
+    overCanvas = Math.abs(nx) <= 1 && Math.abs(ny) <= 1;
+    if (overCanvas && px < 5) speed += Math.hypot(nx - px, ny - py);
+    px = nx; py = ny;
   };
   window.addEventListener("pointermove", onPointer, { passive: true });
 
   // follow the accent theme picked in the About section
   const onTheme = () => {
     const c = accentColors();
-    material.uniforms.uCyan.value.set(c.cyan);
-    material.uniforms.uViolet.value.set(c.violet);
-    material.uniforms.uPink.value.set(c.pink);
-    // glow on dark backgrounds, solid ink on light ones
-    material.blending = isLightTheme() ? NormalBlending : AdditiveBlending;
-    material.uniforms.uAlpha.value = isLightTheme() ? 0.38 : 0.62;
-    material.uniforms.uLight.value = isLightTheme() ? 1 : 0;
-    material.needsUpdate = true;
+    u.uCyan.value.set(c.cyan);
+    u.uViolet.value.set(c.violet);
+    u.uPink.value.set(c.pink);
+    applyMode();
   };
   window.addEventListener(THEME_EVENT, onTheme);
 
@@ -187,6 +259,7 @@ export const createScene = (host: HTMLDivElement, initial: FormId, reduced: bool
     const w = host.clientWidth, h = host.clientHeight;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
+    u.uAspect.value = w / h;
     camera.updateProjectionMatrix();
   };
   const ro = new ResizeObserver(resize);
@@ -200,33 +273,27 @@ export const createScene = (host: HTMLDivElement, initial: FormId, reduced: bool
 
   const clock = new Clock();
   let raf = 0;
-  const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
   const tick = () => {
     raf = requestAnimationFrame(tick);
     if (!onScreen || document.hidden) return;
     const t = clock.getElapsedTime();
-    material.uniforms.uTime.value = t;
+    u.uTime.value = t;
     // light themes draw ink, not glow: smaller dots so the shape stays readable
-    const sizeTarget = targetSizeMul * (isLightTheme() ? 0.7 : 1);
-    material.uniforms.uSizeMul.value += (sizeTarget - material.uniforms.uSizeMul.value) * 0.06;
+    u.uSizeMul.value += ((isLightTheme() ? 0.7 : 1) - u.uSizeMul.value) * 0.06;
+
+    // cursor push follows the pointer smoothly and fades out when it stops or leaves
+    if (!reduced) {
+      u.uPointer.value.lerp(pointerTarget.set(px, py), 0.2);
+      const pushTarget = overCanvas ? Math.min(0.2 + speed * 4, 0.7) : 0;
+      u.uPush.value += (pushTarget - u.uPush.value) * 0.08;
+      speed *= 0.85;
+    }
 
     if (morphStart >= 0) {
-      const pos = geometry.getAttribute("position").array as Float32Array;
-      const elapsed = (t - morphStart) / DURATION;
-      let done = true;
-      for (let i = 0; i < N; i++) {
-        const local = Math.min(Math.max((elapsed - delays[i]) / 0.65, 0), 1);
-        if (local < 1) done = false;
-        const e = ease(local);
-        const burst = reduced ? 0 : Math.sin(Math.PI * local) * 1.6;
-        const k = i * 3;
-        pos[k] = from[k] + (to[k] - from[k]) * e + dirs[k] * burst;
-        pos[k + 1] = from[k + 1] + (to[k + 1] - from[k + 1]) * e + dirs[k + 1] * burst;
-        pos[k + 2] = from[k + 2] + (to[k + 2] - from[k + 2]) * e + dirs[k + 2] * burst;
-      }
-      geometry.getAttribute("position").needsUpdate = true;
-      if (done) {
+      const progress = Math.min((t - morphStart) / DURATION, 1);
+      u.uProgress.value = progress;
+      if (progress >= 1) {
         morphStart = -1;
         motion = pendingMotion;
         motionStart = t;
