@@ -29,7 +29,7 @@ export const buildRows = (): { rows: Row[]; sources: number } => {
   );
   const sources = projects.length + experiences.length;
   const rows = [...usage.entries()].map(([name, map]) => ({
-    pid: 1000 + [...name].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 8999, 7),
+    pid: 1000 + Array.from(name).reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 8999, 7),
     name,
     usedIn: [...map.values()],
     share: map.size / sources,
