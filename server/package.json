@@ -8,7 +8,10 @@
   "scripts": {
     "build": "pnpm prisma generate && pnpm tsc && pnpm tsc-alias && cp -r ./src/generated ./dist/src",
     "start": "node dist/index.js",
-    "dev": "pnpm dlx tsx watch index.ts"
+    "dev": "pnpm dlx tsx watch index.ts",
+    "lint": "oxlint --type-aware",
+    "devdb:up": "docker compose up -d --wait",
+    "devdb:down": "docker compose down"
   },
   "author": "Thiha Swan Htet",
   "license": "ISC",
@@ -27,6 +30,8 @@
     "@types/express": "^5.0.6",
     "@types/node": "^25.3.3",
     "dotenv": "^17.3.1",
+    "oxlint": "^1.99.0",
+    "oxlint-tsgolint": "^7.1.2000",
     "prisma": "^7.4.2",
     "tsx": "^4.21.0"
   }

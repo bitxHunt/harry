@@ -15,7 +15,7 @@ export const createEnquiryResponse = async (req: Request, res: Response) => {
     }
     // Send email asyc without waiting for actual completion
     await mailService.sendEnquiryEmail(data);
-  } catch (error) {
+  } catch {
     res.status(500).json({
       success: false,
       message: "Internal Server Error",
