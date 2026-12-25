@@ -7,6 +7,19 @@
   min-height: 600px;
 }
 
+/* Nothing moves while the section is off screen. */
+.landing[data-asleep] *,
+.landing[data-asleep] *::before {
+  animation-play-state: paused !important;
+}
+/* With reduced motion the evening is a still picture: every lantern stays part of the way up. */
+@media (prefers-reduced-motion: reduce) {
+  .landing *,
+  .landing *::before {
+    animation-play-state: paused !important;
+  }
+}
+
 /* evening falls around the moon, and stays light behind the words */
 .dusk {
   position: absolute;
