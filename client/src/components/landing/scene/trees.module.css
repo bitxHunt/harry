@@ -1,0 +1,37 @@
+/* The breeze turns them with transform; a gust adds to it with rotate. */
+.palm {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: palm 5s ease-in-out infinite alternate;
+}
+.trunk {
+  animation: trunk 5.5s ease-in-out infinite alternate;
+}
+.crown {
+  animation: crown 3.1s ease-in-out infinite alternate;
+}
+
+@keyframes palm {
+  from {
+    transform: rotate(-1.3deg);
+  }
+  to {
+    transform: rotate(1.6deg);
+  }
+}
+@keyframes trunk {
+  from {
+    transform: rotate(-0.9deg);
+  }
+  to {
+    transform: rotate(1.1deg);
+  }
+}
+@keyframes crown {
+  from {
+    transform: rotate(-3deg);
+  }
+  to {
+    transform: rotate(3.5deg);
+  }
+}

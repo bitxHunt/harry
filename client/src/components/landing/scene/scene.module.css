@@ -1,0 +1,63 @@
+/*
+  The lake is drawn 1440 by 560 units, and runs on well past both sides. Each depth is its own
+  picture in the same place, so moving one never repaints the others. The last value of the
+  height keeps very wide screens covered from edge to edge.
+*/
+.layer {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: auto;
+  height: max(min(38.9vw, 60vh), 28vw);
+  aspect-ratio: 1440 / 560;
+  overflow: visible;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.hit {
+  fill: transparent;
+  pointer-events: all;
+  cursor: pointer;
+}
+
+/* rings on the water */
+.ring {
+  fill: none;
+  stroke: #ffe2a4;
+  stroke-width: 1.6;
+  animation: ring 5.6s ease-out infinite;
+}
+.splash {
+  opacity: 0;
+  animation: ring 2.6s ease-out forwards;
+}
+
+@keyframes ring {
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  14% {
+    opacity: 0.75;
+  }
+  to {
+    transform: none;
+    opacity: 0;
+  }
+}
+
+@media (max-aspect-ratio: 5/4) {
+  .layer {
+    --height: max(40vh, 290px);
+    right: auto;
+    left: 72%;
+    height: var(--height);
+    margin-left: calc(var(--height) * -1.8036);
+  }
+}
+@media (max-width: 620px) {
+  .layer {
+    left: 56%;
+  }
+}

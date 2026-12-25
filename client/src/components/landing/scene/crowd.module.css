@@ -1,0 +1,48 @@
+/* from one end of the bridge to the other */
+.crossing {
+  animation: cross linear infinite;
+}
+.back {
+  animation-direction: reverse;
+}
+
+.leg {
+  transform-origin: 0 -17px;
+  animation: leg 1.24s ease-in-out infinite alternate;
+}
+.arm {
+  transform-origin: 0 -43px;
+  animation: arm 1.24s ease-in-out infinite alternate;
+}
+
+/* people stop to wave; a rider waves on the move */
+.stopped,
+.stopped .leg,
+.stopped .arm {
+  animation-play-state: paused;
+}
+
+@keyframes cross {
+  from {
+    transform: translateX(-700px);
+  }
+  to {
+    transform: translateX(2300px);
+  }
+}
+@keyframes leg {
+  from {
+    transform: rotate(-21deg);
+  }
+  to {
+    transform: rotate(21deg);
+  }
+}
+@keyframes arm {
+  from {
+    transform: rotate(-13deg);
+  }
+  to {
+    transform: rotate(13deg);
+  }
+}
