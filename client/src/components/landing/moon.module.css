@@ -1,0 +1,73 @@
+/* The moon is drawn 500 units wide; --unit is one of them. */
+.moon {
+  --size: min(36vh, 25vw);
+  --unit: calc(var(--size) / 500);
+  position: absolute;
+  top: 12vh;
+  right: 11vw;
+  width: var(--size);
+  height: var(--size);
+  will-change: transform;
+}
+
+.aura {
+  position: absolute;
+  inset: -22%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #ffeebd9e 50%, #ffe2a042 66%, #ffd98c00);
+}
+
+.disc {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.cloud {
+  position: absolute;
+  max-width: none;
+  width: calc(var(--width) * var(--unit));
+  height: calc(var(--height) * var(--unit));
+  object-fit: contain;
+  animation: drift 17s ease-in-out infinite alternate;
+}
+.low {
+  --width: 430;
+  --height: 100;
+  left: -30%;
+  top: 64%;
+}
+.high {
+  --width: 300;
+  --height: 64;
+  left: 62%;
+  top: 20%;
+  animation-duration: 21s;
+  animation-direction: alternate-reverse;
+}
+.right {
+  --width: 240;
+  --height: 51;
+  left: 68%;
+  top: 80%;
+  animation-duration: 25s;
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(calc(-16 * var(--unit)));
+  }
+  to {
+    transform: translateX(calc(22 * var(--unit)));
+  }
+}
+
+@media (max-aspect-ratio: 5/4) {
+  .moon {
+    --size: 21vh;
+    top: auto;
+    bottom: 16vh;
+    right: 8vw;
+  }
+}
