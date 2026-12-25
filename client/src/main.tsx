@@ -2,6 +2,9 @@ import { StrictMode } from "react";
 import ReactDOM from "react-dom/client";
 import "@/styles/index.css";
 import { App } from "@/App";
+import { layPaper } from "@/lib/paper";
+
+layPaper();
 
 // Render the app
 const rootElement = document.getElementById("root")!;

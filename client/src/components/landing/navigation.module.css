@@ -1,0 +1,55 @@
+.nav {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px max(4vw, 20px);
+}
+
+/* the double border of a printer's stamp */
+.logo {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: var(--color-ink);
+  color: var(--color-cream);
+  font: 400 25px/1 var(--font-brush);
+  rotate: -3deg;
+  box-shadow:
+    inset 0 0 0 3px var(--color-ink),
+    inset 0 0 0 5px var(--color-cream);
+}
+
+.links {
+  display: flex;
+  gap: clamp(14px, 2.4vw, 34px);
+}
+
+/* an underline that is drawn from the left */
+.link {
+  position: relative;
+  padding: 10px 2px;
+}
+.link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 18%;
+  height: 2px;
+  background: var(--color-ink);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.25s ease-out;
+}
+.link:hover::after {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link::after {
+    transition: none;
+  }
+}

@@ -1,0 +1,74 @@
+/* The empty space around the words lets clicks through to the trees behind it. */
+.intro {
+  position: relative;
+  z-index: 2;
+  padding: clamp(10px, 6vh, 84px) max(4vw, 20px) 0;
+  width: min(100%, 900px);
+  pointer-events: none;
+}
+.name,
+.text,
+.button {
+  pointer-events: auto;
+}
+
+.name {
+  position: relative;
+  width: max-content;
+  max-width: 100%;
+  font: 400 clamp(50px, min(8.2vw, 15vh), 124px) / 0.98 var(--font-brush);
+}
+
+.text {
+  max-width: 35ch;
+  margin-top: clamp(14px, 2.6vh, 26px);
+  font-size: clamp(17px, min(1.5vw, 2.7vh), 22px);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: clamp(18px, 3.4vh, 34px);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 2px solid var(--color-ink);
+  background: #f6e6ba;
+  font-size: 16px;
+  font-weight: 800;
+  transition: transform 0.18s ease-out;
+}
+.main {
+  background: var(--color-ink);
+  color: #fff;
+}
+.button:hover {
+  transform: translateY(-2px);
+}
+.button:active {
+  transform: scale(0.97);
+}
+
+@media (max-aspect-ratio: 5/4) {
+  .intro {
+    padding-top: 3vh;
+  }
+  .name {
+    font-size: clamp(50px, 13.5vw, 104px);
+  }
+}
+@media (max-width: 620px) {
+  .name {
+    font-size: 15.5vw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}

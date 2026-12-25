@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="dark" data-accent="holo" data-mode="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
@@ -7,23 +7,12 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Thiha Swan Htet</title>
-    <meta name="description" content="Thiha Swan Htet (Harry): Computer Science at NUS. Full-stack developer, DevOps and project manager. Projects, experience and writing." />
-    <meta name="theme-color" content="#04060c" />
+    <meta name="description" content="Thiha Swan Htet (Harry): computer science student at NUS, building web apps and the cloud setup behind them, and teaching students to code." />
+    <meta name="theme-color" content="#efdcaa" />
     <meta property="og:title" content="Thiha Swan Htet (Harry)" />
-    <meta property="og:description" content="Full-stack developer · DevOps · Project manager. Computer Science at NUS." />
+    <meta property="og:description" content="Computer science student at NUS, building web apps and the cloud setup behind them, and teaching students to code." />
     <meta property="og:type" content="website" />
-    <style>html{background:#04060c;color-scheme:dark}html[data-mode=light]{background:#eff1f5;color-scheme:light}</style>
-    <!-- apply the saved theme before first paint (ids/modes mirror src/lib/theme.ts) -->
-    <script>
-      try {
-        var modes = { shwe: "dark", holo: "dark", mocha: "dark", latte: "light", rosepine: "dark", tokyonight: "dark", decaygreen: "dark", mono: "dark" };
-        var a = localStorage.getItem("holo-accent");
-        // no saved choice: Latte for light-mode devices, gold for dark
-        if (!a || !modes[a]) a = matchMedia("(prefers-color-scheme: light)").matches ? "latte" : "holo";
-        document.documentElement.dataset.accent = a;
-        document.documentElement.dataset.mode = modes[a];
-      } catch (e) {}
-    </script>
+    <style>html{background:#efdcaa;color-scheme:light}</style>
   </head>
   <body>
     <div id="root"></div>
