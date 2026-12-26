@@ -56,6 +56,9 @@
 .wing {
   animation: breathe 1.7s ease-in-out infinite alternate;
 }
+:global([data-lifted]) .wing {
+  animation: none;
+}
 @keyframes breathe {
   to {
     transform: scaleX(0.95);
