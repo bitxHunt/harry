@@ -1,0 +1,132 @@
+/* Picture and words change sides from one job to the next, with the lantern between them. */
+.job {
+  display: grid;
+  grid-template-columns: 1fr 64px 1fr;
+  column-gap: clamp(16px, 2.6vw, 38px);
+  align-items: center;
+}
+.job > * {
+  grid-row: 1;
+}
+.picture {
+  grid-column: 1;
+  display: grid;
+  justify-items: center;
+}
+.lantern {
+  grid-column: 2;
+}
+.words {
+  grid-column: 3;
+}
+.job:nth-child(even) .picture {
+  grid-column: 3;
+}
+.job:nth-child(even) .words {
+  grid-column: 1;
+}
+
+.lantern {
+  position: relative;
+  justify-self: center;
+  width: 50px;
+}
+.drawing {
+  position: relative;
+  width: 100%;
+  overflow: visible;
+}
+/* the light around it */
+.lantern::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 330%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(#ffc24cd0, #f6a83a66 34%, #f6a83a00 68%);
+  opacity: 0;
+  transition: opacity 0.9s ease-out;
+}
+.burning {
+  opacity: 0;
+  transition: opacity 0.5s ease-out;
+}
+.job[data-lit] .lantern::before,
+.job[data-lit] .burning {
+  opacity: 1;
+}
+
+.role {
+  font: 800 clamp(21px, 1.7vw, 25px) / 1.25 var(--font-sans);
+  text-wrap: balance;
+}
+.org {
+  margin-top: 4px;
+  color: var(--color-red);
+  font-weight: 800;
+}
+.muted {
+  color: var(--color-muted-foreground);
+}
+.bullets {
+  display: grid;
+  gap: 6px;
+  max-width: 44ch;
+  margin-top: 10px;
+  font-size: 17px;
+  line-height: 1.5;
+}
+.bullet {
+  position: relative;
+  padding-left: 22px;
+}
+.bullet::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.78em;
+  width: 11px;
+  height: 2.5px;
+  rotate: -8deg;
+  background: var(--color-ink);
+}
+.tags {
+  margin-top: 10px;
+  font-size: 16px;
+}
+
+/* One column beside the path, with each picture under its words. */
+@media (max-width: 820px) {
+  .job {
+    grid-template-columns: 44px 1fr;
+    row-gap: 22px;
+    align-items: start;
+  }
+  .job:nth-child(even) {
+    column-gap: 16px;
+  }
+  .lantern {
+    grid-column: 1;
+    width: 40px;
+    margin-top: 4px;
+  }
+  .words,
+  .job:nth-child(even) .words {
+    grid-column: 2;
+  }
+  .picture,
+  .job:nth-child(even) .picture {
+    grid-column: 2;
+    grid-row: 2;
+    justify-items: start;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lantern::before,
+  .burning {
+    transition: none;
+  }
+}
