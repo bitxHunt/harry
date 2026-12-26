@@ -31,7 +31,8 @@ interface Flight {
 }
 
 export const createMothGuide = () => {
-  const places = new Set<HTMLElement>();
+  /** every resting place, and what to call when the moth lands there */
+  const places = new Map<HTMLElement, () => void>();
   let home: HTMLElement | null = null;
   let at: HTMLElement | null = null;
   let flyer: HTMLElement | null = null;
@@ -55,6 +56,7 @@ export const createMothGuide = () => {
     at = place;
     place.setAttribute("data-resting", "");
     stopFlying();
+    places.get(place)?.();
   };
 
   const step = (now: number) => {
@@ -86,7 +88,7 @@ export const createMothGuide = () => {
   const look = () => {
     due = 0;
     if (!settled) return;
-    const visible = [...places].filter((place) => place.offsetWidth > 0);
+    const visible = [...places.keys()].filter((place) => place.offsetWidth > 0);
     const current = flight?.to ?? at;
     const now = current ? visible.indexOf(current) : -1;
     const best = choosePlace(visible.map((place) => middle(place).y / innerHeight), now);
@@ -105,8 +107,8 @@ export const createMothGuide = () => {
 
   return {
     /** Adds a resting place; the first flight ends at the one marked as home. */
-    addPlace(place: HTMLElement, isHome: boolean) {
-      places.add(place);
+    addPlace(place: HTMLElement, isHome: boolean, onLand: () => void) {
+      places.set(place, onLand);
       if (isHome) home = place;
       if (settled && isHome && !at && !flight) rest(place);
       lookSoon();
