@@ -1,0 +1,66 @@
+.drawing {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.flyer {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 30;
+  visibility: hidden;
+  pointer-events: none;
+}
+.flyer[data-flying] {
+  visibility: visible;
+  will-change: transform;
+}
+
+.place {
+  position: absolute;
+  aspect-ratio: 540 / 400;
+  visibility: hidden;
+}
+/* where it sits on a branch unless the section says otherwise; any class of its own wins */
+:where(.place) {
+  left: 44%;
+  top: 43%;
+  width: 66px;
+  translate: -50% -50%;
+  rotate: -16deg;
+}
+.place[data-resting] {
+  visibility: visible;
+}
+.resting {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* a quick shake of the wings on landing, then slow breathing */
+.place[data-resting] .wing {
+  animation:
+    flap 0.17s ease-out 4 alternate,
+    flap 2.6s 0.8s ease-in-out infinite alternate;
+}
+@keyframes flap {
+  to {
+    transform: scaleX(0.72);
+  }
+}
+
+@media (max-width: 900px) {
+  :where(.place) {
+    width: 48px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .place[data-resting] .wing {
+    animation: none;
+  }
+  .resting {
+    cursor: auto;
+  }
+}

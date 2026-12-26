@@ -8,4 +8,7 @@ const subscribe = (onChange: () => void) => {
   return () => query.removeEventListener("change", onChange);
 };
 
-export const useReducedMotion = () => useSyncExternalStore(subscribe, () => matchMedia(QUERY).matches);
+/** For code outside React; components use the hook. */
+export const prefersReducedMotion = () => matchMedia(QUERY).matches;
+
+export const useReducedMotion = () => useSyncExternalStore(subscribe, prefersReducedMotion);
