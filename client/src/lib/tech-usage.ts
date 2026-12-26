@@ -1,13 +1,7 @@
 import { experiences, projects } from "@/data";
 
 // Experience tags that are technologies (the rest, like "stakeholders", are not).
-const EXPERIENCE_TECH: Record<string, string> = {
-  python: "Python",
-  terraform: "Terraform",
-  "github-actions": "GitHub Actions",
-  aws: "AWS",
-  docker: "Docker",
-};
+const EXPERIENCE_TECH = new Set(["Python", "Terraform", "GitHub Actions", "AWS", "Docker"]);
 
 export type Source = { name: string; kind: "project" | "role"; when: string };
 export type Row = { pid: number; name: string; usedIn: Source[]; share: number };
@@ -25,7 +19,7 @@ export const buildRows = (): { rows: Row[]; sources: number } => {
   };
   projects.forEach((p) => p.tags.forEach((t) => use(t, { name: p.title, kind: "project", when: p.year })));
   experiences.forEach((e) =>
-    e.tags.forEach((t) => EXPERIENCE_TECH[t] && use(EXPERIENCE_TECH[t], { name: e.org.split(" @ ")[0], kind: "role", when: e.period })),
+    e.tags.forEach((t) => EXPERIENCE_TECH.has(t) && use(t, { name: e.org.split(",")[0], kind: "role", when: e.period })),
   );
   const sources = projects.length + experiences.length;
   const rows = [...usage.entries()].map(([name, map]) => ({
