@@ -1,0 +1,180 @@
+/* --side comes from the card: how many px the 1000 units take up */
+.art {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--side);
+  height: var(--side);
+  margin: calc(var(--side) / -2) 0 0 calc(var(--side) / -2);
+  will-change: transform;
+  animation: settle 6s linear both;
+}
+@keyframes settle {
+  from {
+    transform: scale(1.07);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.sheet {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* pencil lines, drawn on first */
+.drafting {
+  fill: none;
+  stroke: var(--mid);
+  stroke-width: 2;
+}
+.drafting > * {
+  stroke-dasharray: 1;
+  animation: draw 1.3s 0.1s cubic-bezier(0.5, 0, 0.2, 1) both;
+}
+.band {
+  stroke: #dcc48b;
+  stroke-width: 26;
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* from the lift on, the moth on the card is the one that flies */
+:global([data-lifted]) .moth {
+  visibility: hidden;
+}
+.wing {
+  animation: breathe 1.7s ease-in-out infinite alternate;
+}
+@keyframes breathe {
+  to {
+    transform: scaleX(0.95);
+  }
+}
+
+.spot {
+  transform: var(--wide, scale(0));
+}
+
+.first,
+.second,
+.stamp1,
+.stamp2,
+.stamp3,
+.stamp4 {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.first,
+.second {
+  animation: appear 0.5s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+.first {
+  animation-delay: 0.5s;
+}
+.second {
+  animation-delay: 1.35s;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+}
+
+/* pressed onto the page one after another */
+.stamp1,
+.stamp2,
+.stamp3,
+.stamp4 {
+  animation: thump 0.26s cubic-bezier(0.3, 0, 0.2, 1) both;
+}
+.stamp1 {
+  animation-delay: 1.7s;
+}
+.stamp2 {
+  animation-delay: 2s;
+}
+.stamp3 {
+  animation-delay: 2.3s;
+}
+.stamp4 {
+  animation-delay: 2.6s;
+}
+@keyframes thump {
+  from {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.96);
+  }
+}
+
+.needle {
+  animation: swing 2.6s 0.9s cubic-bezier(0.3, 0.1, 0.3, 1) both;
+}
+@keyframes swing {
+  0% {
+    transform: rotate(-130deg);
+  }
+  35% {
+    transform: rotate(48deg);
+  }
+  58% {
+    transform: rotate(12deg);
+  }
+  78% {
+    transform: rotate(33deg);
+  }
+  to {
+    transform: rotate(26deg);
+  }
+}
+
+.word {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  text-anchor: middle;
+}
+.directions {
+  font: 800 23px var(--font-sans);
+  text-anchor: middle;
+  fill: currentColor;
+}
+
+@media (max-aspect-ratio: 5/4) {
+  .arrows {
+    display: none;
+  }
+  .spot {
+    transform: var(--tall, scale(0));
+  }
+}
+@media (min-aspect-ratio: 3/4) and (max-aspect-ratio: 5/4) {
+  .spot {
+    transform: var(--square, var(--tall, scale(0)));
+  }
+}
+@media (min-aspect-ratio: 1/1) and (max-aspect-ratio: 5/4) {
+  .spot {
+    transform: var(--roomy, var(--square, var(--tall, scale(0))));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .art,
+  .art * {
+    animation: none !important;
+  }
+}

@@ -7,7 +7,9 @@
   min-height: 600px;
 }
 
-/* Nothing moves while the section is off screen. */
+/* Nothing moves while the section is off screen, or under the loading card. */
+:global([inert]) .landing *,
+:global([inert]) .landing *::before,
 .landing[data-asleep] *,
 .landing[data-asleep] *::before {
   animation-play-state: paused !important;
@@ -17,6 +19,9 @@
   .landing *,
   .landing *::before {
     animation-play-state: paused !important;
+  }
+  .landing .dusk {
+    transition: none;
   }
 }
 
@@ -28,6 +33,11 @@
     linear-gradient(#f0ddabe0, #f0ddab90 7vh, #f0ddab00 15vh),
     radial-gradient(ellipse 62vw 78vh at 82% 34%, #4f2c10c4, #6b411996 42%, #8a5a2400 100%),
     linear-gradient(#0000 55%, #7a4c1d66);
+  transition: opacity 1.8s ease-out;
+}
+:global([data-hushed]) .dusk {
+  opacity: 0;
+  transition: none;
 }
 
 @media (max-aspect-ratio: 5/4) {

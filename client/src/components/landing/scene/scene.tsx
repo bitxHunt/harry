@@ -4,6 +4,7 @@ import { Lake } from "./lake";
 import { Splashes, type Splash } from "./splashes";
 import { Trees } from "./trees";
 import { WaterLights } from "./water-lights";
+import styles from "./scene.module.css";
 
 export const Scene = () => {
   const drawing = useRef<SVGSVGElement>(null);
@@ -20,12 +21,12 @@ export const Scene = () => {
   const remove = useCallback((id: number) => setSplashes((all) => all.filter((s) => s.id !== id)), []);
 
   return (
-    <>
+    <div className={styles.scene}>
       <Lake onSplash={splash} />
       <Bridge />
       <WaterLights />
       <Trees />
       <Splashes ref={drawing} splashes={splashes} onGone={remove} />
-    </>
+    </div>
   );
 };

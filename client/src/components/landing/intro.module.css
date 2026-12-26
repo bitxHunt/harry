@@ -6,7 +6,7 @@
   width: min(100%, 900px);
   pointer-events: none;
 }
-.name,
+.ink,
 .text,
 .button {
   pointer-events: auto;
@@ -18,11 +18,77 @@
   max-width: 100%;
   font: 400 clamp(50px, min(8.2vw, 15vh), 124px) / 0.98 var(--font-brush);
 }
+.moth {
+  left: auto;
+  right: -0.46em;
+  top: 0.5em;
+  width: 0.98em;
+  translate: none;
+  rotate: 20deg;
+}
+
+/*
+  Each line is written from left to right: a window with a soft right edge slides over it while the
+  letters stay where they are. The padding keeps brush strokes inside the window, and the window is
+  2.2 lines wide, so sliding back by 1.2 lines hides the line completely.
+*/
+.line {
+  display: block;
+  width: max-content;
+  margin: -0.12em 0;
+}
+.line + .line {
+  margin-top: -0.24em;
+}
+.brush {
+  display: block;
+  width: 220%;
+  mask-image: linear-gradient(90deg, #000 45%, #0000 55%);
+  transition: transform 0.8s ease-in-out;
+}
+.ink {
+  display: block;
+  width: calc(100% / 2.2);
+  padding: 0.12em 0.2em 0.12em 0;
+  white-space: nowrap;
+  transition: transform 0.8s ease-in-out;
+}
+.line + .line :is(.brush, .ink) {
+  transition-duration: 1.1s;
+  transition-delay: 0.45s;
+}
+:global([data-unwritten]) .line .brush {
+  transform: translateX(calc(-120% / 2.2));
+  transition: none;
+}
+:global([data-unwritten]) .line .ink {
+  transform: translateX(120%);
+  transition: none;
+}
 
 .text {
   max-width: 35ch;
   margin-top: clamp(14px, 2.6vh, 26px);
   font-size: clamp(17px, min(1.5vw, 2.7vh), 22px);
+}
+
+/* the words follow once the moth has landed */
+.text,
+.actions {
+  transition:
+    opacity 0.8s ease-out,
+    translate 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.text + .text {
+  transition-delay: 0.15s;
+}
+.actions {
+  transition-delay: 0.3s;
+}
+:global([data-hushed]) :is(.text, .actions) {
+  opacity: 0;
+  translate: 0 12px;
+  transition: none;
 }
 
 .actions {
@@ -67,7 +133,15 @@
     font-size: 15.5vw;
   }
 }
+@media (max-width: 620px) {
+  .moth {
+    right: -0.2em;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
+  .line :is(.brush, .ink),
+  .text,
+  .actions,
   .button {
     transition: none;
   }
