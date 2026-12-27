@@ -1,4 +1,4 @@
-import { useRef, type CSSProperties } from "react";
+import { useRef } from "react";
 import boardNote from "@/assets/art/experience/board-note.webp";
 import board from "@/assets/art/experience/board.webp";
 import circleDrawing from "@/assets/art/experience/circle-drawing.webp";
@@ -7,45 +7,14 @@ import container from "@/assets/art/experience/container.webp";
 import craneHook from "@/assets/art/experience/crane-hook.webp";
 import craneTrolley from "@/assets/art/experience/crane-trolley.webp";
 import port from "@/assets/art/experience/port.webp";
+import { PicturePart as Part } from "@/components/shared/picture-part";
 import type { Experience } from "@/data";
 import { useAsleepOffScreen } from "@/hooks/useAsleepOffScreen";
 import { useNearScreen } from "@/hooks/useNearScreen";
+import { place } from "@/lib/picture-units";
 import styles from "./job-picture.module.css";
 
-/** A place in the picture, which is 640 by 400 units. */
-interface Box {
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-}
-
-const units = (value: number) => `calc(${value} * var(--unit))`;
-const place = ({ x, y, width, height }: Box): CSSProperties => ({
-  left: units(x),
-  top: units(y),
-  width: units(width),
-  height: units(height),
-});
-
-interface PartProps extends Box {
-  src: string;
-  className?: string;
-}
-
-// The files are drawn at twice their size in the picture.
-const Part = ({ src, className = "", ...box }: PartProps) => (
-  <img
-    src={src}
-    alt=""
-    width={box.width * 2}
-    height={box.height * 2}
-    loading="lazy"
-    className={`${styles.part} ${className}`}
-    style={place(box)}
-  />
-);
-
+// The pictures are 640 by 400 units.
 const WHOLE = { x: 0, y: 0, width: 640, height: 400 };
 
 const CIRCLES = 12;
