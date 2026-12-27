@@ -1,0 +1,143 @@
+/* as wide as the section and as high as the smallest view of the page */
+.probe {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.track {
+  position: relative;
+}
+.track[data-rolling] {
+  height: calc(100svh + var(--frames) * 62svh);
+}
+.track[data-asleep] * {
+  animation-play-state: paused !important;
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  gap: 26px;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+[data-rolling] .stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 41%) minmax(0, 1fr);
+  gap: 0 clamp(20px, 5vw, 84px);
+  padding: clamp(14px, 3.4vh, 34px) 0;
+}
+
+.heading {
+  position: relative;
+  z-index: 2;
+  justify-self: start;
+  font-size: clamp(38px, 4.6vw, 66px);
+  line-height: 1.05;
+}
+
+/* It grows in from the left edge of the page, so it is painted the other way round. */
+.stage .branch {
+  left: calc(50% - 50vw);
+  top: clamp(84px, 13vh, 128px);
+  z-index: 1;
+  width: clamp(150px, 17vw, 300px);
+  transform-origin: 0 60%;
+}
+.painting {
+  scale: -1 1;
+}
+.moth {
+  left: 56%;
+  rotate: 18deg;
+}
+
+.show {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+[data-rolling] .show {
+  grid-area: 1 / 2 / 3 / 3;
+  align-self: center;
+}
+
+.screen {
+  position: relative;
+  border-radius: 3px;
+  color: var(--color-ink);
+}
+[data-rolling] .screen {
+  height: min(74svh, 660px);
+  overflow: hidden;
+  background: var(--color-cream);
+  box-shadow:
+    0 0 0 7px #3a2614,
+    0 0 0 9.5px #f3e2b6,
+    0 0 90px 6px #ffd98a38;
+}
+
+.film {
+  display: grid;
+  gap: 30px;
+  max-width: 640px;
+}
+.track:not([data-rolling]) .film {
+  transform: none !important;
+}
+[data-rolling] .film {
+  display: block;
+  height: 100%;
+  max-width: none;
+  will-change: transform;
+}
+
+/* light on the film while it rolls */
+.leak {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(100deg, #ff7a2a, #ffd27a 38%, #fff3cf 52%, #ff9a3c 70%, #a8301c);
+  mix-blend-mode: screen;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (min-width: 901px) and (max-height: 800px) {
+  [data-rolling] .screen {
+    height: min(76svh, 660px);
+  }
+}
+@media (max-width: 900px) {
+  [data-rolling] .stage {
+    grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+    row-gap: 10px;
+    padding: 12px 0 16px;
+  }
+  [data-rolling] .show {
+    grid-area: 3 / 1;
+  }
+  [data-rolling] .screen {
+    height: min(60svh, 560px);
+  }
+  .stage .branch {
+    left: auto;
+    right: calc(50% - 50vw);
+    top: 6px;
+    width: min(40vw, 230px);
+    transform-origin: 100% 60%;
+  }
+  .painting {
+    scale: none;
+  }
+  .moth {
+    left: 44%;
+  }
+}

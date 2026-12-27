@@ -1,0 +1,219 @@
+.view {
+  container-type: size;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 320 / 200;
+  border-bottom: 3px solid var(--color-ink);
+  background: #f3e3b9;
+}
+[data-rolling] .view {
+  aspect-ratio: auto;
+}
+
+/* fills the view and is cut off evenly */
+.picture {
+  --unit: calc(max(100cqw, 100cqh * 16 / 9) / 640);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(640 * var(--unit));
+  height: calc(360 * var(--unit));
+  translate: -50% -50%;
+}
+
+/* ---- the race. Everything on the road grows out of the point where it meets the sky, 320 168. */
+.roadLine {
+  position: absolute;
+  clip-path: polygon(25% 2.2%, 75% 0, 100% 97.8%, 0 100%);
+  background: #1f140d;
+  opacity: 0.85;
+  transform-origin: calc(10 * var(--unit)) calc(-55 * var(--unit));
+  animation: approach 2.4s linear infinite;
+}
+@keyframes approach {
+  0% {
+    transform: scale(0.03);
+  }
+  8.3% {
+    transform: scale(0.0327);
+  }
+  16.7% {
+    transform: scale(0.036);
+  }
+  25% {
+    transform: scale(0.0399);
+  }
+  33.3% {
+    transform: scale(0.0449);
+  }
+  41.7% {
+    transform: scale(0.0512);
+  }
+  50% {
+    transform: scale(0.0596);
+  }
+  58.3% {
+    transform: scale(0.0714);
+  }
+  66.7% {
+    transform: scale(0.0889);
+  }
+  75% {
+    transform: scale(0.1179);
+  }
+  83.3% {
+    transform: scale(0.1748);
+  }
+  91.7% {
+    transform: scale(0.3377);
+  }
+  to {
+    transform: scale(5);
+  }
+}
+.ghost {
+  opacity: 0.75;
+  transform-origin: calc(208 * var(--unit)) calc(-8 * var(--unit));
+  animation: chase 9s ease-in-out infinite alternate;
+}
+@keyframes chase {
+  from {
+    transform: scale(1.28);
+  }
+  to {
+    transform: scale(0.62);
+  }
+}
+.car {
+  animation: steer 6.5s ease-in-out infinite alternate;
+}
+@keyframes steer {
+  0% {
+    transform: translateX(calc(-34 * var(--unit)));
+  }
+  45% {
+    transform: translateX(calc(12 * var(--unit)));
+  }
+  to {
+    transform: translateX(calc(30 * var(--unit)));
+  }
+}
+
+/* ---- the shelf */
+.robot {
+  animation: look 7.5s cubic-bezier(0.5, 0, 0.2, 1) infinite;
+}
+@keyframes look {
+  0%,
+  8% {
+    transform: translateX(calc(-170 * var(--unit)));
+  }
+  24%,
+  34% {
+    transform: translateX(calc(170 * var(--unit)));
+  }
+  50%,
+  92% {
+    transform: none;
+  }
+  to {
+    transform: translateX(calc(-170 * var(--unit)));
+  }
+}
+.ranks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-brush);
+  font-weight: 400;
+  animation: rank 7.5s ease-in-out infinite;
+}
+@keyframes rank {
+  0%,
+  56% {
+    opacity: 0;
+  }
+  68%,
+  88% {
+    opacity: 1;
+  }
+  96%,
+  to {
+    opacity: 0;
+  }
+}
+
+/* ---- the map. Each leg is a slot that a red bar slides into, so its round end leads the way. */
+.leg {
+  position: absolute;
+  overflow: hidden;
+  border-radius: calc(3.5 * var(--unit));
+  transform-origin: calc(3.5 * var(--unit)) 50%;
+}
+.leg > * {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #a5301c;
+}
+.firstLeg {
+  animation: walk-first 8s ease-in-out infinite;
+}
+.secondLeg {
+  animation: walk-second 8s ease-in-out infinite;
+}
+@keyframes walk-first {
+  0%,
+  6% {
+    transform: translateX(-100%);
+  }
+  44%,
+  to {
+    transform: none;
+  }
+}
+@keyframes walk-second {
+  0%,
+  54% {
+    transform: translateX(-100%);
+  }
+  92%,
+  to {
+    transform: none;
+  }
+}
+.ping {
+  position: absolute;
+  border: solid #a5301c;
+  border-radius: 50%;
+  animation: ping 2.6s ease-out infinite;
+}
+@keyframes ping {
+  from {
+    transform: scale(0.3);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+.pin {
+  position: absolute;
+  animation: float 2.4s ease-in-out infinite alternate;
+}
+@keyframes float {
+  to {
+    transform: translateY(-8.33%);
+  }
+}
+
+.view[data-asleep] * {
+  animation-play-state: paused !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .view * {
+    animation: none !important;
+  }
+}
