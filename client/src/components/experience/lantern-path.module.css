@@ -1,0 +1,93 @@
+.layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* The flame lights the paper around it. Beyond the circle the shadow goes on in the last colour,
+   far enough to cover the whole section wherever the flame is. */
+.light {
+  position: absolute;
+  left: -760px;
+  top: -760px;
+  width: 1520px;
+  height: 1520px;
+  background: radial-gradient(circle 760px, #ffe2a06b, #ffd98a1f 34%, #5a340f26 68%, #4a280a52);
+  box-shadow: 0 0 0 5000px #4a280a52;
+  will-change: transform;
+}
+
+.lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke-linecap: round;
+}
+.ahead {
+  stroke: var(--color-sepia);
+  stroke-width: 3;
+  stroke-dasharray: 3 13;
+  opacity: 0.6;
+}
+.behind {
+  stroke: var(--color-red);
+  stroke-width: 4.5;
+  stroke-dasharray: 13 11;
+}
+.end {
+  stroke: var(--color-red);
+  stroke-width: 6;
+}
+
+.burnt {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  will-change: transform;
+}
+.burnt .lines {
+  will-change: transform;
+}
+
+.flame {
+  position: absolute;
+  left: -46px;
+  top: -46px;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #ffdf8ad9, #ffc45c57 45%, #ffb84a00);
+  will-change: transform;
+}
+.flicker {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: flicker 0.5s ease-in-out infinite alternate;
+}
+.flame[data-asleep] .flicker {
+  animation-play-state: paused;
+}
+@keyframes flicker {
+  from {
+    transform: scale(0.8, 0.86) skewX(-6deg);
+  }
+  to {
+    transform: scale(1.1, 1.14) skewX(6deg);
+  }
+}
+/* The flame rests at the end of the path, so the whole section is lit instead, darker at the sides. */
+@media (prefers-reduced-motion: reduce) {
+  .flicker {
+    animation: none;
+  }
+  .light {
+    inset: 0;
+    width: auto;
+    height: auto;
+    transform: none !important;
+    background: linear-gradient(90deg, #4a280a52, #ffe2a03d 15%, #ffe2a03d 85%, #4a280a52);
+    box-shadow: none;
+  }
+}

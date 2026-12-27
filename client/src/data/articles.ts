@@ -1,27 +1,27 @@
-import { type ArticlePost } from "@/types/article.type";
+export interface Article {
+  /** the last part of its address, /articles/… */
+  slug: string;
+  title: string;
+  date: string;
+  readTime: string;
+  excerpt: string;
+}
 
-// Article previews for the Writing section and /articles. Full pages live in components/articles.
-export const articles: ArticlePost[] = [
+// Newest first. The full texts live in components/articles.
+export const articles: Article[] = [
   {
-    id: 1,
+    slug: "founding-school-club",
     title: "Founding a School Club",
-    excerpt:
-      "Starting something from zero is harder than it looks. Every SOP, recruitment drive and proposal had to be written from scratch, with no guarantee anyone shows up. Under a year, I managed to found an iOS development club to bring like-minded people, conducting workshops and competitions.",
-    category: "Events",
-    tag: "Club",
     date: "Mar 2025",
     readTime: "6 min read",
-    slug: "founding-school-club",
+    excerpt:
+      "How an iOS development club at Singapore Polytechnic went from an idea to workshops and competitions in under a year.",
   },
   {
-    id: 3,
+    slug: "brisk-walk",
     title: "Brisk Walk Activities",
-    excerpt:
-      "Organizing brisk walk activities for seniors taught me the importance of patience, empathy, and thoughtful planning. Small community initiatives can create meaningful connections and bring people together.",
-    category: "Community",
-    tag: "Volunteering",
     date: "Jan 2025",
     readTime: "4 min read",
-    slug: "brisk-walk",
+    excerpt: "Organising brisk walks for seniors, and what they taught about patience, empathy and planning.",
   },
 ];

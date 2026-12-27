@@ -1,4 +1,4 @@
-export const generateSubscriptionHTML = (email: string): string => {
+export const generateSubscriptionHTML = (): string => {
   return `
     <!DOCTYPE html>
     <html lang="en">

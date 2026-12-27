@@ -1,0 +1,55 @@
+.button {
+  position: fixed;
+  right: 18px;
+  bottom: 16px;
+  z-index: 20;
+  width: 54px;
+  height: 76px;
+  cursor: pointer;
+  filter: drop-shadow(0 0 1px var(--color-ink)) drop-shadow(0 3px 9px #0006);
+  transition:
+    opacity 0.3s,
+    translate 0.35s ease-out,
+    visibility 0.3s;
+}
+.away {
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 26px;
+}
+.button:not(.away):hover {
+  translate: 0 -6px;
+}
+.button:focus-visible {
+  outline-offset: 3px;
+}
+
+.lantern {
+  width: 100%;
+  height: 100%;
+}
+.button:hover .lantern {
+  filter: brightness(1.12);
+}
+
+.arrow {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: 26px;
+  translate: -50% -50%;
+}
+
+@media (max-width: 900px) {
+  .button {
+    right: 10px;
+    bottom: 10px;
+    width: 46px;
+    height: 65px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}

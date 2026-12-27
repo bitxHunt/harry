@@ -1,14 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { ArticlesPage } from "@/components/articles";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
+// The list of articles is a section of the home page.
 export const Route = createFileRoute("/articles/")({
-  component: RouteComponent,
+  beforeLoad: () => {
+    throw redirect({ to: "/", hash: "articles", replace: true });
+  },
 });
-
-function RouteComponent() {
-  return (
-    <div>
-      <ArticlesPage />
-    </div>
-  );
-}

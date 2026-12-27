@@ -1,8 +1,0 @@
-import * as z from "zod";
-import {
-  EnquiryFormSchema,
-  SubscriptionFormSchema,
-} from "@/types/schemas/form.schema";
-
-export type EnquiryFormType = z.infer<typeof EnquiryFormSchema>;
-export type SubscriptionFormType = z.infer<typeof SubscriptionFormSchema>;

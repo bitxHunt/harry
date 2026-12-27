@@ -35,7 +35,7 @@ export const sendSubscriptionEmail = async (
       to: emailReceipient,
       replyTo: env.SENDER_SOURCE,
       subject: `Subscription Confirmed`,
-      html: generateSubscriptionHTML(email),
+      html: generateSubscriptionHTML(),
     };
 
     await resend.emails.send(emailObj);

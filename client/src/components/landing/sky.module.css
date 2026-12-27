@@ -1,0 +1,23 @@
+.sky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  will-change: transform;
+  transition: opacity 2s 0.9s ease-out;
+}
+:global([data-hushed]) .sky {
+  opacity: 0;
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sky {
+    transition: none;
+  }
+}
+
+/* on phones the words fill the upper half, so lanterns fade out behind them */
+@media (max-width: 620px) {
+  .sky {
+    mask-image: linear-gradient(#0004 0 50%, #000 62%);
+  }
+}

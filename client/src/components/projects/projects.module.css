@@ -1,0 +1,22 @@
+/* A link to the section skips the space above it, so the film fills the screen at once. */
+.projects {
+  --above: clamp(44px, 5vw, 76px);
+  position: relative;
+  overflow: clip;
+  padding: var(--above) max(5vw, 20px) clamp(30px, 3vw, 46px);
+  scroll-margin-top: calc(-1 * var(--above));
+  background: var(--color-ink);
+  color: var(--color-lite);
+}
+.projects :focus-visible {
+  outline-color: var(--color-ochre);
+}
+
+.chart {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.09;
+  pointer-events: none;
+}
