@@ -13,6 +13,8 @@ export const profile = {
   status: "Open to Summer 2027 internships.",
   cv: "https://tsh-profile.s3.ap-southeast-1.amazonaws.com/Thiha_Swan_Htet_CV.pdf",
   email: "tsh.harry.dev@gmail.com",
+  github: "https://github.com/bitxHunt",
+  linkedin: "https://www.linkedin.com/in/thiha-swan-htet-tsh/",
   socials: [
     { label: "GitHub", href: "https://github.com/bitxHunt" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/thiha-swan-htet-tsh/" },
