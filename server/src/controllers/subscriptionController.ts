@@ -32,7 +32,7 @@ export const createSubscriptionResponse = async (
 
     // Send email asyc without waiting for actual completion
     await mailService.sendSubscriptionEmail(data);
-  } catch (error) {
+  } catch {
     res.status(500).json({
       success: false,
       message: "Internal Server Error",

@@ -1,0 +1,96 @@
+.strip {
+  position: relative;
+  display: flex;
+  margin-top: 24px;
+  padding: 15px 0;
+  border-radius: 3px;
+  background: #0b0705;
+  box-shadow: 0 10px 24px #0009;
+}
+.strip::before,
+.strip::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 7px;
+  background: repeating-linear-gradient(90deg, #0000 0 6px, #d9b980 6px 16px, #0000 16px 22px);
+}
+.strip::before {
+  top: 4px;
+}
+.strip::after {
+  bottom: 4px;
+}
+
+.button {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: clamp(56px, 9.4svh, 84px);
+  padding: 0 4px;
+  overflow: hidden;
+  text-align: left;
+  cursor: pointer;
+}
+.picture {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* a shade over every picture but the live one */
+.button::before {
+  content: "";
+  position: absolute;
+  inset: 0 4px;
+  background: #000;
+  opacity: 0.38;
+  transition: opacity 0.5s;
+}
+.button:hover::before,
+.button[aria-current="true"]::before {
+  opacity: 0;
+}
+.name {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 0;
+  padding: 14px 9px 5px;
+  background: linear-gradient(#0b070500, #0b0705d9 55%, #0b0705);
+  color: #fff3cf;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.loupe {
+  position: absolute;
+  left: 0;
+  top: 9px;
+  bottom: 9px;
+  width: calc(100% / 3);
+  border: 4px solid #d7a457;
+  border-radius: 6px;
+  box-shadow:
+    0 0 0 1.5px #2a1709,
+    inset 0 0 0 1.5px #2a1709,
+    0 0 26px #ffc25499;
+  pointer-events: none;
+  will-change: transform;
+}
+
+@media (max-width: 900px), (max-height: 800px) {
+  .strip {
+    margin-top: 18px;
+  }
+}
+@media (max-width: 900px) {
+  .button {
+    height: 56px;
+  }
+  .name {
+    padding: 12px 6px 4px;
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,66 @@
+/* In the margin when there is one, otherwise a solid bar the text slides under. */
+.back {
+  position: fixed;
+  left: max(24px, calc(50% - 540px));
+  top: clamp(24px, 5vw, 60px);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 18px;
+  font: 800 17px/1 var(--font-sans);
+  color: var(--color-cream);
+  background: var(--color-ink);
+}
+.back:hover {
+  background: var(--color-red);
+}
+
+.when {
+  margin-top: 38px;
+  font-size: 16px;
+  color: #7c2214;
+}
+.title {
+  margin: 6px 0 26px;
+  font-size: clamp(38px, 6vw, 62px);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.title:focus {
+  outline: none;
+}
+
+.text h2 {
+  margin: 40px 0 10px;
+  font: 800 25px/1.3 var(--font-sans);
+}
+.text p {
+  margin-bottom: 18px;
+  font-size: 19px;
+  line-height: 1.75;
+}
+.text a {
+  font-weight: 800;
+  color: var(--color-red);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 1039px) {
+  .back {
+    inset: 0 0 auto;
+    min-height: 54px;
+    padding: 8px 22px;
+  }
+  .back:hover {
+    background: var(--color-ink);
+  }
+  .article {
+    padding-top: 54px;
+  }
+  .when {
+    margin-top: 0;
+  }
+}

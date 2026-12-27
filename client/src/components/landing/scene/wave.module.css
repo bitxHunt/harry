@@ -1,0 +1,35 @@
+.wave {
+  animation: wave 2.6s both;
+}
+
+@keyframes wave {
+  0%,
+  to {
+    transform: rotate(140deg);
+  }
+  14%,
+  86% {
+    transform: none;
+  }
+  26%,
+  50% {
+    transform: rotate(24deg);
+  }
+  38%,
+  62% {
+    transform: rotate(-16deg);
+  }
+  74% {
+    transform: rotate(22deg);
+  }
+  0%,
+  14%,
+  26%,
+  38%,
+  50%,
+  62%,
+  74%,
+  86% {
+    animation-timing-function: ease-in-out;
+  }
+}

@@ -7,13 +7,13 @@
     "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     
-    "baseUrl": ".",
     "paths": {
       "@/*": ["./src/*"]
     },
 
+    "rootDir": ".",
     "outDir": "dist"
   },
   "include": ["src/**/*", "index.ts"],

@@ -1,0 +1,54 @@
+/* The class passed in places the branch and sets its width. */
+.branch {
+  position: absolute;
+  transform-origin: 100% 60%;
+}
+.picture {
+  width: 100%;
+  height: auto;
+}
+
+/* Over whatever the branch hangs across, so its whole box can be clicked. */
+.hit {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  cursor: pointer;
+}
+.moth {
+  z-index: 2;
+}
+
+/* the moth is light, but not that light */
+.dips:has([data-resting]) {
+  animation: dip 0.9s ease-out;
+}
+@keyframes dip {
+  28% {
+    transform: rotate(-1.8deg);
+  }
+  60% {
+    transform: rotate(0.7deg);
+  }
+}
+
+.petals {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.petal {
+  position: absolute;
+  width: 13px;
+  height: 9px;
+  border-radius: 60% 40% 60% 40%;
+  background: #eda92c;
+  box-shadow: inset 0 -2px 0 #b9741a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dips:has([data-resting]) {
+    animation: none;
+  }
+}

@@ -1,0 +1,38 @@
+.work {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding: clamp(96px, 11vw, 150px) max(5vw, 20px) clamp(120px, 11vw, 165px);
+}
+.heading {
+  position: relative;
+  width: fit-content;
+  max-width: 1000px;
+  margin: 0 auto;
+  font-size: clamp(38px, 4.6vw, 66px);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.branch {
+  right: 0;
+  top: clamp(66px, 6vw, 96px);
+  width: clamp(150px, 25vw, 400px);
+}
+.jobs {
+  position: relative;
+  display: grid;
+  gap: clamp(44px, 4.6vw, 68px);
+  max-width: 1060px;
+  margin: clamp(34px, 4.4vw, 62px) auto 0;
+}
+
+@media (max-width: 820px) {
+  .jobs {
+    gap: 60px;
+  }
+}
+@media (max-width: 480px) {
+  .branch {
+    width: 35vw;
+  }
+}

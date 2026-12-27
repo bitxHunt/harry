@@ -1,0 +1,210 @@
+/* The pond stays level: things float sideways, and only the blossoms lean a little. */
+.pond {
+  position: absolute;
+  inset: 0;
+}
+.water {
+  position: absolute;
+  inset: auto 0 0 30%;
+  height: 78%;
+  background: center top / max(1440px, 100%) auto repeat-x;
+  mask: linear-gradient(90deg, #0000, #000 22%);
+  opacity: 0.8;
+  animation: flow 6.5s ease-in-out infinite alternate;
+}
+@keyframes flow {
+  from {
+    transform: translate(-26px, -3px);
+  }
+  to {
+    transform: translate(26px, 6px);
+  }
+}
+
+.floating {
+  position: absolute;
+  transform: translateX(-50%);
+  animation: float 4.6s ease-in-out infinite alternate;
+}
+@keyframes float {
+  from {
+    transform: translate(calc(-50% - 12px), -3px);
+  }
+  to {
+    transform: translate(calc(-50% + 12px), 4px);
+  }
+}
+.picture {
+  position: relative;
+  width: 100%;
+  height: auto;
+}
+.leaning {
+  transform-origin: 50% 90%;
+  animation: lean 5.2s ease-in-out infinite alternate;
+}
+@keyframes lean {
+  from {
+    transform: rotate(-0.7deg);
+  }
+  to {
+    transform: rotate(0.7deg);
+  }
+}
+
+.flame {
+  position: absolute;
+  left: 50%;
+  bottom: 52%;
+  width: 26%;
+  margin-left: -13%;
+  overflow: visible;
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 0 12px #ffb443);
+  animation: flicker 1.1s ease-in-out infinite alternate;
+}
+@keyframes flicker {
+  40% {
+    transform: scale(0.93, 1.08) skewX(3deg);
+  }
+  to {
+    transform: scale(1.04, 0.93) skewX(-4deg);
+  }
+}
+
+.ring {
+  position: absolute;
+  left: 50%;
+  bottom: 16%;
+  width: 150%;
+  aspect-ratio: 6;
+  margin: 0 0 -12.5% -75%;
+  border: 1.8px solid #e9c98a;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  animation: ring 5.6s ease-out infinite;
+}
+.touched {
+  bottom: auto;
+  width: 180px;
+  margin: -15px 0 0 -90px;
+  animation: ring 2.6s ease-out forwards;
+}
+@keyframes ring {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  16% {
+    opacity: 0.6;
+  }
+  to {
+    transform: none;
+    opacity: 0;
+  }
+}
+
+.lotusFront {
+  left: 71%;
+  bottom: 17%;
+  width: clamp(200px, 21vw, 330px);
+  animation-duration: 5.4s;
+}
+.lotusBack {
+  left: 46%;
+  bottom: 36%;
+  width: clamp(130px, 13vw, 205px);
+  animation-duration: 4.8s;
+}
+.bud {
+  left: 92%;
+  bottom: 33%;
+  width: clamp(66px, 6.5vw, 104px);
+}
+.leaves {
+  left: 52%;
+  bottom: 11%;
+  width: clamp(150px, 16vw, 250px);
+  animation-duration: 6.2s;
+}
+.candleMiddle {
+  left: 58%;
+  bottom: 50%;
+  width: clamp(36px, 3.2vw, 50px);
+  animation-duration: 3.6s;
+}
+.candleRight {
+  left: 89%;
+  bottom: 13%;
+  width: clamp(48px, 4.8vw, 76px);
+}
+.candleLeft {
+  left: 37%;
+  bottom: 12%;
+  width: clamp(44px, 4.4vw, 68px);
+  animation-duration: 3.6s;
+}
+.candleFar {
+  left: 78%;
+  bottom: 66%;
+  width: clamp(28px, 2.4vw, 38px);
+}
+
+.moth {
+  left: 50%;
+  top: 21%;
+  width: clamp(44px, 4.4vw, 64px);
+  rotate: -10deg;
+}
+
+@media (max-width: 760px) {
+  .water {
+    left: 0;
+    height: min(62vw, 430px);
+    mask: none;
+  }
+  .candleFar,
+  .candleRight {
+    display: none;
+  }
+  .lotusFront {
+    left: 68%;
+    bottom: 9%;
+    width: 46vw;
+  }
+  .lotusBack {
+    left: 27%;
+    bottom: 20%;
+    width: 30vw;
+  }
+  .bud {
+    left: 91%;
+    bottom: 22%;
+    width: 13vw;
+  }
+  .leaves {
+    left: 30%;
+    bottom: 8.5%;
+    width: 32vw;
+  }
+  .candleMiddle {
+    left: 47%;
+    bottom: 27%;
+    width: 8vw;
+  }
+  .candleLeft {
+    left: 8%;
+    bottom: 15%;
+    width: 10vw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .water,
+  .floating,
+  .leaning,
+  .flame,
+  .ring {
+    animation: none;
+  }
+}

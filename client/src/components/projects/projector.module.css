@@ -1,0 +1,70 @@
+.projector {
+  container-type: size;
+  position: relative;
+  z-index: 1;
+  align-self: end;
+  justify-self: start;
+  width: min(230px, 56vw);
+  max-width: 100%;
+  max-height: min(72vh, 600px);
+  aspect-ratio: 430 / 580;
+}
+[data-rolling] .projector {
+  justify-self: center;
+  width: auto;
+  height: 100%;
+}
+
+/* as large as fits, in the middle */
+.drawing {
+  --unit: min(100cqw / 430, 100cqh / 580);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(430 * var(--unit));
+  height: calc(580 * var(--unit));
+  translate: -50% -50%;
+}
+
+.moving {
+  position: absolute;
+  max-width: none;
+}
+[data-rolling] .moving {
+  will-change: transform;
+}
+
+.wind {
+  border-radius: 50%;
+  background: #5a3418;
+  opacity: 0.55;
+}
+
+.lens {
+  position: absolute;
+  border-radius: 50%;
+  background: #ffe7a8;
+  animation: flicker 0.23s steps(2) infinite alternate;
+}
+@keyframes flicker {
+  from {
+    opacity: 0.86;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 900px) {
+  [data-rolling] .projector {
+    align-self: center;
+    justify-self: start;
+    max-height: 250px;
+    margin-left: -6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lens {
+    animation: none;
+  }
+}

@@ -1,0 +1,14 @@
+# Local Postgres for development. `pnpm devdb:up` starts it, `pnpm devdb:down` stops it.
+services:
+  pg-db:
+    image: postgres:18-alpine
+    ports:
+      - 127.0.0.1:${DB_PORT:-5435}:5432
+    environment:
+      - POSTGRES_DB=${DB_NAME}
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+    volumes:
+      - portfolio-data:/var/lib/postgresql
+
+volumes:
+  portfolio-data:

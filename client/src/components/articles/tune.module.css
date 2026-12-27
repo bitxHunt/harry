@@ -1,0 +1,17 @@
+/* Starts at the needle and runs off the right side of the page. */
+.tune {
+  width: calc(100% + max(5vw, (100vw - 1180px) / 2) + 22%);
+  max-width: none;
+  height: clamp(130px, 15vw, 200px);
+  margin-left: -22%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  .tune {
+    width: 112%;
+    height: 120px;
+    margin: -20px 0 0 -4%;
+  }
+}
