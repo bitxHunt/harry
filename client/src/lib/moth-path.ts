@@ -78,6 +78,8 @@ export const flyInPoses = (from: Perch, to: Perch, view: Size) =>
 
 export interface Trip {
   from: Perch;
+  /** how wide it is and how far it leans once it has landed */
+  landed: Pick<Perch, "width" | "angle">;
   distance: number;
   duration: number;
   /** 1 when flying to the right, -1 to the left */
@@ -91,13 +93,19 @@ export const nearScreen = <P extends Point>(point: P, view: Size): P => ({
   y: clamp(point.y, -50, view.height + 50),
 });
 
-export const planTrip = (from: Perch, to: Point): Trip => {
+export const planTrip = (from: Perch, to: Perch): Trip => {
   const distance = Math.hypot(to.x - from.x, to.y - from.y);
-  return { from, distance, duration: Math.min(2100, 1000 + distance * 0.9), side: to.x > from.x ? 1 : -1 };
+  return {
+    from,
+    landed: { width: to.width, angle: to.angle },
+    distance,
+    duration: Math.min(2100, 1000 + distance * 0.9),
+    side: to.x > from.x ? 1 : -1,
+  };
 };
 
-// The target is passed in every time, because the page may scroll under a flying moth.
-export const tripPose = ({ from, distance, duration, side }: Trip, to: Perch, elapsed: number): Pose => {
+// Where the place is now is passed in every time, because the page may scroll under a flying moth.
+export const tripPose = ({ from, landed, distance, duration, side }: Trip, to: Point, elapsed: number): Pose => {
   const q = clamp(elapsed / duration, 0, 1);
   const t = smootherStep(q);
   const arch = Math.min(170, 60 + distance * 0.2);
@@ -108,8 +116,8 @@ export const tripPose = ({ from, distance, duration, side }: Trip, to: Perch, el
   return {
     x: curve(from.x, from.x + side * distance * 0.1, to.x - side * 70, to.x, t) + Math.sin(elapsed / 210) * 9 * airborne,
     y: curve(from.y, from.y - arch * 0.5, to.y - arch, to.y, t) + Math.sin(elapsed / 105) * 7 * airborne,
-    width: mix(from.width, to.width, t),
-    angle: mix(from.angle, to.angle, t) + side * 24 * airborne,
+    width: mix(from.width, landed.width, t),
+    angle: mix(from.angle, landed.angle, t) + side * 24 * airborne,
     wing: 1 - 0.31 * beat * Math.min(1, (1 - q) * 5),
   };
 };

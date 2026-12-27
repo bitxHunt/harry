@@ -52,12 +52,13 @@ describe("a trip between two places", () => {
   });
 
   it("lands on a place that moved while it was flying", () => {
-    isAt(tripPose(trip, { ...to, y: -40 }, trip.duration), { ...to, y: -40 });
+    const moved = { x: to.x - 12, y: to.y - 640 };
+    isAt(tripPose(trip, moved, trip.duration), { ...to, ...moved });
   });
 
   it("takes longer for further places, up to a limit", () => {
-    assert.ok(planTrip(from, { x: 800, y: 220 }).duration < trip.duration);
-    assert.equal(planTrip(from, { x: 9000, y: 220 }).duration, 2100);
+    assert.ok(planTrip(from, { ...to, x: 800, y: 220 }).duration < trip.duration);
+    assert.equal(planTrip(from, { ...to, x: 9000, y: 220 }).duration, 2100);
   });
 
   it("starts at the edge of the screen when its place has scrolled away", () => {

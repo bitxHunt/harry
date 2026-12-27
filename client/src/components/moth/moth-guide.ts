@@ -25,7 +25,6 @@ const placeAt = ({ x, y, width, angle }: Pose, layoutWidth: number) =>
 interface Flight {
   to: HTMLElement;
   plan: Trip;
-  size: Pick<Perch, "width" | "angle">;
   start: number;
   pose: Pose;
 }
@@ -64,8 +63,8 @@ export const createMothGuide = () => {
     const elapsed = Math.max(0, now - flight.start);
     if (elapsed >= flight.plan.duration) return rest(flight.to);
     // Read before writing, so the browser has nothing to lay out again.
-    flight.pose = tripPose(flight.plan, { ...middle(flight.to), ...flight.size }, elapsed);
-    flyer.style.transform = placeAt(flight.pose, flight.size.width);
+    flight.pose = tripPose(flight.plan, middle(flight.to), elapsed);
+    flyer.style.transform = placeAt(flight.pose, flight.plan.landed.width);
     for (const wing of wings) wing.style.transform = `scaleX(${flight.pose.wing})`;
     frame = requestAnimationFrame(step);
   };
@@ -76,7 +75,7 @@ export const createMothGuide = () => {
     const target = perchOf(to);
     const start = nearScreen({ wing: 1, ...from }, view());
     cancelAnimationFrame(frame);
-    flight = { to, plan: planTrip(start, target), size: target, start: performance.now(), pose: start };
+    flight = { to, plan: planTrip(start, target), start: performance.now(), pose: start };
     flyer.style.width = `${target.width}px`;
     flyer.setAttribute("data-flying", "");
     step(flight.start);
