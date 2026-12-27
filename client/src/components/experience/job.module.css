@@ -124,6 +124,21 @@
     justify-items: start;
   }
 }
+@media (max-width: 640px) {
+  .role {
+    font-size: 18px;
+  }
+  .org,
+  .muted {
+    font-size: 14.5px;
+  }
+  .bullets {
+    font-size: 15px;
+  }
+  .tags {
+    font-size: 14px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .lantern::before,
   .burning {

@@ -114,3 +114,15 @@
     display: none;
   }
 }
+@media (max-width: 640px) {
+  .title {
+    font-size: 22px;
+  }
+  .subtitle,
+  .text {
+    font-size: 14.5px;
+  }
+  .link {
+    font-size: 15px;
+  }
+}

@@ -56,6 +56,25 @@
   transform: none;
 }
 
+@media (max-width: 640px) {
+  .logo {
+    width: 40px;
+    height: 40px;
+    font-size: 23px;
+  }
+  .link {
+    padding-block: 12px;
+    font-size: 14.5px;
+  }
+}
+@media (max-width: 350px) {
+  .links {
+    gap: 8px;
+  }
+  .link {
+    font-size: 13.5px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .nav,
   .link::after {
