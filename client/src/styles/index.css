@@ -1,6 +1,4 @@
 @import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
 
 /* Self-hosted, Latin only, and only the weights the design uses. */
 @font-face {
@@ -40,40 +38,8 @@
   --font-brush: "Yuji Boku", serif;
 }
 
-/* The shared form and badge components, and the article pages, read these names. */
-@theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --font-heading: var(--font-brush);
-  --color-background: var(--color-paper);
-  --color-foreground: var(--color-ink);
-  --color-card: var(--color-lite);
-  --color-card-foreground: var(--color-ink);
-  --color-popover: var(--color-lite);
-  --color-popover-foreground: var(--color-ink);
-  --color-primary: var(--color-ink);
-  --color-primary-foreground: var(--color-cream);
-  --color-secondary: var(--color-lite);
-  --color-secondary-foreground: var(--color-ink);
-  --color-muted: var(--color-lite);
-  --color-muted-foreground: #5d431c;
-  --color-accent: var(--color-lite);
-  --color-accent-foreground: var(--color-ink);
-  --color-destructive: var(--color-red);
-  --color-border: #7a5c2c66;
-  --color-input: #7a5c2c99;
-  --color-ring: var(--color-red);
-  --color-holo: var(--color-red);
-  --color-arch: var(--color-red);
-  --color-neutral-400: #5d431c;
-  --color-neutral-500: #5d431c;
-}
-
 :root {
   color-scheme: light;
-  --radius: 0.75rem;
 }
 
 /* The paper drawing is painted once at start-up (lib/paper.ts); until then, its plain colour. */
@@ -82,9 +48,6 @@
 }
 
 @layer base {
-  * {
-    @apply border-border;
-  }
   :focus-visible {
     outline: 3px solid var(--color-red);
     outline-offset: 4px;
