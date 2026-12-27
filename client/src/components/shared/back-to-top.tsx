@@ -13,8 +13,16 @@ const subscribe = (onChange: () => void) => {
 };
 const isFarDown = () => scrollY >= innerHeight * 0.8;
 
+// On phones the button would lie on top of whatever is marked data-fills-phones, so it steps aside.
+const isInTheWay = () => {
+  if (innerWidth > 900) return false;
+  const box = document.querySelector("[data-fills-phones]")?.getBoundingClientRect();
+  return box !== undefined && box.top < innerHeight * 0.35 && box.bottom > innerHeight * 0.75;
+};
+const isUseful = () => isFarDown() && !isInTheWay();
+
 export const BackToTop = () => {
-  const shown = useSyncExternalStore(subscribe, isFarDown);
+  const shown = useSyncExternalStore(subscribe, isUseful);
   return (
     <button
       type="button"
