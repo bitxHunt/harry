@@ -17,7 +17,7 @@ export const buildRows = (): { rows: Row[]; sources: number } => {
     if (!usage.has(tech)) usage.set(tech, new Map());
     usage.get(tech)!.set(source.name, source); // same place twice (project + role) counts once
   };
-  projects.forEach((p) => p.tags.forEach((t) => use(t, { name: p.title, kind: "project", when: p.year })));
+  projects.forEach((p) => p.tags.forEach((t) => use(t, { name: p.title, kind: "project", when: p.subtitle })));
   experiences.forEach((e) =>
     e.tags.forEach((t) => EXPERIENCE_TECH.has(t) && use(t, { name: e.org.split(",")[0], kind: "role", when: e.period })),
   );
