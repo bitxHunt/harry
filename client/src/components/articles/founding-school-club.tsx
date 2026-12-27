@@ -85,7 +85,7 @@ export const FoundingClub = () => (
     </p>
 
     <p>
-      <a href="https://www.sp.edu.sg/courses/schools/sma/happenings/detail/soc-happenings/national-software-competition-(nsc)-2025">Read the official article from Singapore Polytechnic</a>
+      <a href="https://www.sp.edu.sg/courses/schools/soc/happenings/detail/soc-happenings/national-software-competition-(nsc)-2025">Read the official article from Singapore Polytechnic</a>
     </p>
 
     <h2>What I learned</h2>
