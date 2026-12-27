@@ -99,6 +99,20 @@
     width: 35vw;
   }
 }
+@media (max-width: 640px) {
+  .when {
+    font-size: 14px;
+  }
+  .title {
+    font-size: 19px;
+  }
+  .excerpt {
+    font-size: 15px;
+  }
+  .more {
+    font-size: 15px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .arrow {
     transition: none;

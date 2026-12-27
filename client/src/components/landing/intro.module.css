@@ -138,6 +138,15 @@
     right: -0.2em;
   }
 }
+@media (max-width: 640px) {
+  .text {
+    font-size: 15.5px;
+  }
+  .button {
+    padding-inline: 16px;
+    font-size: 15px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .line :is(.brush, .ink),
   .text,
