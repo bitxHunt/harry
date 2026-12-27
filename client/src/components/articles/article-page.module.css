@@ -64,3 +64,19 @@
     margin-top: 0;
   }
 }
+@media (max-width: 640px) {
+  .when {
+    font-size: 14px;
+  }
+  .title {
+    font-size: 34px;
+  }
+  .text h2 {
+    margin-top: 32px;
+    font-size: 20px;
+  }
+  .text p {
+    font-size: 16.5px;
+    line-height: 1.7;
+  }
+}
