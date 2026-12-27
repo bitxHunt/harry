@@ -1,5 +1,6 @@
 import { lazy, Suspense } from "react";
 import { createRootRoute, Outlet } from "@tanstack/react-router";
+import { NotFound } from "@/components/shared/not-found";
 
 // Devtools only in development, so they never ship to production.
 const RouterDevtools = import.meta.env.DEV
@@ -33,4 +34,5 @@ const RootLayout = () => (
 export const Route = createRootRoute({
   component: RootLayout,
   errorComponent: RouteError,
+  notFoundComponent: NotFound,
 });

@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Articles } from "@/components/articles/articles";
 import { Contact } from "@/components/contact/contact";
 import { Experience } from "@/components/experience/experience";
 import { Landing } from "@/components/landing/landing";
@@ -13,6 +14,7 @@ const Home = () => (
       <Landing />
       <Experience />
       <Projects />
+      <Articles />
       <Contact />
     </Arrival>
     <BackToTop />
