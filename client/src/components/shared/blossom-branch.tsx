@@ -16,6 +16,8 @@ interface BlossomBranchProps {
   blossoms: readonly Blossom[];
   /** places the branch and sets its width; the parent must be positioned */
   className: string;
+  /** for a branch that is painted the other way round; the petals leave from the same places */
+  paintingClass?: string;
   /** where the moth sits, if not at the usual spot */
   mothClass?: string;
   ref?: Ref<HTMLDivElement>;
@@ -25,7 +27,15 @@ interface BlossomBranchProps {
 }
 
 // A flowering branch. The moth rests on it, and a click anywhere on it shakes some petals loose.
-export const BlossomBranch = ({ picture, blossoms, className, mothClass = "", ref, onPush }: BlossomBranchProps) => {
+export const BlossomBranch = ({
+  picture,
+  blossoms,
+  className,
+  paintingClass = "",
+  mothClass = "",
+  ref,
+  onPush,
+}: BlossomBranchProps) => {
   const still = useReducedMotion();
   const nextId = useRef(0);
   const lastShake = useRef(-SHAKE_MS);
@@ -43,10 +53,12 @@ export const BlossomBranch = ({ picture, blossoms, className, mothClass = "", re
 
   return (
     <div ref={ref} className={`${styles.branch} ${onPush ? "" : styles.dips} ${className}`} aria-hidden="true">
-      <img {...picture} alt="" loading="lazy" className={styles.picture} />
+      <img {...picture} alt="" loading="lazy" className={`${styles.picture} ${paintingClass}`} />
       {!still && <span className={styles.hit} onClick={shake} />}
       <RestingPlace className={`${styles.moth} ${mothClass}`} onLand={() => onPush?.(LANDING_PUSH)} />
-      <Petals petals={petals} onGone={(id) => setPetals((all) => all.filter((petal) => petal.id !== id))} />
+      <div className={`${styles.petals} ${paintingClass}`}>
+        <Petals petals={petals} onGone={(id) => setPetals((all) => all.filter((petal) => petal.id !== id))} />
+      </div>
     </div>
   );
 };
